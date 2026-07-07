@@ -1,0 +1,99 @@
+<Window x:Class="ScadaGUI.AddWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="Add" Height="520" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="15">
+
+        <TextBlock Text="Type:" FontWeight="Bold"/>
+        <ComboBox x:Name="typeCombo" Margin="0,3,0,10" SelectionChanged="typeCombo_SelectionChanged">
+            <ComboBoxItem Content="AI" IsSelected="True"/>
+            <ComboBoxItem Content="AO"/>
+            <ComboBoxItem Content="DI"/>
+            <ComboBoxItem Content="DO"/>
+            <ComboBoxItem Content="Alarm"/>
+        </ComboBox>
+
+        <!-- Zajednicka polja za tagove -->
+        <StackPanel x:Name="tagCommonPanel">
+            <TextBlock Text="Tag name (id):"/>
+            <TextBox x:Name="nameBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Description:"/>
+            <TextBox x:Name="descriptionBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="I/O address:"/>
+            <TextBox x:Name="ioAddressBox" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- Polja specificna za alarm -->
+        <StackPanel x:Name="alarmCommonPanel" Visibility="Collapsed">
+            <TextBlock Text="Alarm name (id):"/>
+            <TextBox x:Name="alarmNameBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="AI tag:"/>
+            <ComboBox x:Name="alarmTagCombo" Margin="0,2,0,8" DisplayMemberPath="Name"/>
+
+            <TextBlock Text="Message:"/>
+            <TextBox x:Name="alarmMessageBox" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- AI + AO: Low/High limit i units -->
+        <StackPanel x:Name="analogRangePanel">
+            <TextBlock Text="Low limit:"/>
+            <TextBox x:Name="lowLimitBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="High limit:"/>
+            <TextBox x:Name="highLimitBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Units:"/>
+            <TextBox x:Name="unitsBox" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- AI + DI: scan time i on/off scan -->
+        <StackPanel x:Name="scanPanel">
+            <TextBlock Text="Scan time [ms]:"/>
+            <TextBox x:Name="scanTimeBox" Margin="0,2,0,8"/>
+
+            <CheckBox x:Name="onScanCheck" Content="On scan" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- Samo AI -->
+        <StackPanel x:Name="aiOnlyPanel">
+            <TextBlock Text="Deadband:"/>
+            <TextBox x:Name="deadbandBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Hysteresis:"/>
+            <TextBox x:Name="hysteresisBox" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- AO + DO -->
+        <StackPanel x:Name="outputOnlyPanel" Visibility="Collapsed">
+            <TextBlock Text="Initial value:"/>
+            <TextBox x:Name="initialValueBox" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <!-- Samo Alarm -->
+        <StackPanel x:Name="alarmOnlyPanel" Visibility="Collapsed">
+            <TextBlock Text="Limit value:"/>
+            <TextBox x:Name="alarmLimitBox" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Direction:"/>
+            <ComboBox x:Name="alarmDirectionCombo" Margin="0,2,0,8">
+                <ComboBoxItem Content="Above" IsSelected="True"/>
+                <ComboBoxItem Content="Below"/>
+            </ComboBox>
+        </StackPanel>
+
+        <TextBlock x:Name="errorText" Foreground="Red" TextWrapping="Wrap" Margin="0,5,0,5" Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Add" Width="80" Height="28" Margin="0,0,10,0" Click="AddBtn_Click"/>
+            <Button Content="Cancel" Width="80" Height="28" Click="CancelBtn_Click"/>
+        </StackPanel>
+    </StackPanel>
+    </ScrollViewer>
+</Window>

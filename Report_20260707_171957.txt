@@ -1,0 +1,3 @@
+SCADA Report - 2026-07-07 17:20:07
+Analogni ulazi cija je vrednost u opsegu (HighLimit+LowLimit)/2 +- 5:
+
